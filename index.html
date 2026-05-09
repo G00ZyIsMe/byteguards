@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ByteGuard — Cyber Security Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080b10;
+  --surface: #0d1117;
+  --border: #1e2a38;
+  --accent: #00ff9d;
+  --accent2: #00c9ff;
+  --danger: #ff4444;
+  --text: #c9d1d9;
+  --muted: #586069;
+  --white: #f0f6fc;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:'Syne',sans-serif; overflow-x:hidden; }
+
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:999;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,157,.015) 2px,rgba(0,255,157,.015) 4px);
+}
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1.2rem 3rem;
+  background:rgba(8,11,16,.9); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo { font-family:'Share Tech Mono',monospace; font-size:1rem; color:var(--accent); letter-spacing:.1em; cursor:pointer; }
+.nav-logo span { color:var(--muted); }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a { font-family:'Share Tech Mono',monospace; font-size:.75rem; color:var(--muted); text-decoration:none; letter-spacing:.08em; text-transform:uppercase; transition:color .2s; cursor:pointer; }
+.nav-links a:hover, .nav-links a.active { color:var(--accent); }
+
+/* PAGES */
+.page { display:none; }
+.page.active { display:block; }
+
+/* SHARED */
+section { padding:5rem 3rem; }
+.sec-header { display:flex; align-items:center; gap:1.5rem; margin-bottom:3rem; }
+.sec-num { font-family:'Share Tech Mono',monospace; font-size:.7rem; color:var(--accent); letter-spacing:.2em; }
+.sec-title { font-size:2rem; font-weight:800; color:var(--white); letter-spacing:-.02em; }
+.sec-line { flex:1; height:1px; background:var(--border); }
+
+.btn-primary {
+  display:inline-flex; align-items:center; gap:.5rem;
+  padding:.85rem 1.8rem; background:var(--accent); color:var(--bg);
+  font-family:'Share Tech Mono',monospace; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase;
+  font-weight:700; border:none; cursor:pointer; text-decoration:none; transition:all .2s;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+}
+.btn-primary:hover { background:#00e58d; transform:translateY(-2px); box-shadow:0 0 30px rgba(0,255,157,.4); }
+.btn-secondary {
+  display:inline-flex; align-items:center; gap:.5rem;
+  padding:.85rem 1.8rem; border:1px solid var(--border); color:var(--text);
+  font-family:'Share Tech Mono',monospace; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase;
+  background:transparent; cursor:pointer; text-decoration:none; transition:all .2s;
+}
+.btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes blink { 50%{opacity:0} }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+.fade-in { opacity:0; transform:translateY(28px); transition:opacity .7s ease,transform .7s ease; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+
+/* FOOTER */
+footer { text-align:center; padding:2rem 3rem; border-top:1px solid var(--border); font-family:'Share Tech Mono',monospace; font-size:.7rem; color:var(--muted); letter-spacing:.1em; }
+footer .brand { color:var(--accent); }
+
+/* ── HOME ── */
+
+.hero {
+  min-height:100vh; display:flex; align-items:center;
+  padding:8rem 3rem 4rem; position:relative; overflow:hidden;
+}
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(0,255,157,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,157,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%);
+}
+.hero-glow { position:absolute; top:20%; left:-10%; width:600px; height:600px; background:radial-gradient(circle,rgba(0,255,157,.07) 0%,transparent 70%); pointer-events:none; }
+.hero-glow2 { position:absolute; bottom:0; right:-5%; width:500px; height:500px; background:radial-gradient(circle,rgba(0,201,255,.06) 0%,transparent 70%); pointer-events:none; }
+.hero-content { position:relative; z-index:1; max-width:860px; }
+
+.hero-tag { font-family:'Share Tech Mono',monospace; font-size:.75rem; color:var(--accent); letter-spacing:.2em; text-transform:uppercase; margin-bottom:1.5rem; display:flex; align-items:center; gap:.75rem; animation:fadeUp .6s ease both; }
+.hero-tag::before { content:''; display:block; width:30px; height:1px; background:var(--accent); }
+.hero-name { font-size:clamp(3rem,8vw,6.5rem); font-weight:800; line-height:1; color:var(--white); letter-spacing:-.02em; animation:fadeUp .6s .1s ease both; }
+.hero-name .hl { color:var(--accent); }
+.hero-typing { font-family:'Share Tech Mono',monospace; font-size:clamp(.9rem,2vw,1.1rem); color:var(--muted); margin-top:1.2rem; letter-spacing:.05em; animation:fadeUp .6s .2s ease both; }
+.hero-typing .typing { color:var(--accent2); border-right:2px solid var(--accent2); animation:blink .8s infinite; padding-right:2px; }
+.hero-desc { max-width:520px; margin-top:2rem; font-size:1rem; line-height:1.8; color:var(--text); opacity:.85; animation:fadeUp .6s .3s ease both; }
+.hero-cta { display:flex; gap:1rem; margin-top:2.5rem; flex-wrap:wrap; animation:fadeUp .6s .4s ease both; }
+.hero-stats { display:flex; gap:3rem; margin-top:4rem; padding-top:2.5rem; border-top:1px solid var(--border); animation:fadeUp .6s .5s ease both; flex-wrap:wrap; }
+.stat-num { font-size:2rem; font-weight:800; color:var(--white); line-height:1; }
+.stat-num span { color:var(--accent); }
+.stat-label { font-family:'Share Tech Mono',monospace; font-size:.7rem; color:var(--muted); letter-spacing:.1em; margin-top:.3rem; text-transform:uppercase; }
+
+/* PRODUCTS */
+#products { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.products-list { display:flex; flex-direction:column; gap:1.5rem; }
+
+.product-card {
+  background:var(--bg); border:1px solid var(--border);
+  position:relative; overflow:hidden; transition:border-color .3s;
+}
+.product-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:linear-gradient(to bottom,var(--accent),var(--accent2));
+}
+.product-card:hover { border-color:rgba(0,255,157,.3); }
+.product-card.featured { border-color:rgba(0,255,157,.35); }
+
+.product-badge {
+  display:inline-block; font-family:'Share Tech Mono',monospace; font-size:.6rem;
+  letter-spacing:.15em; text-transform:uppercase;
+  background:var(--accent); color:var(--bg); padding:.25rem .8rem; font-weight:700;
+  margin-bottom:1rem;
+}
+
+.product-inner { padding:2rem 2rem 2rem 2.5rem; display:grid; grid-template-columns:1fr auto; gap:2rem; align-items:start; }
+.product-left {}
+.product-num-label { font-family:'Share Tech Mono',monospace; font-size:.65rem; color:var(--muted); letter-spacing:.15em; margin-bottom:.8rem; }
+.product-icon { font-size:1.8rem; margin-bottom:.8rem; }
+.product-name { font-size:1.3rem; font-weight:800; color:var(--white); margin-bottom:.3rem; }
+.product-tagline { font-family:'Share Tech Mono',monospace; font-size:.7rem; color:var(--accent); letter-spacing:.08em; margin-bottom:1rem; }
+.product-desc { font-size:.88rem; line-height:1.75; color:var(--text); max-width:500px; }
+
+.product-right { display:flex; flex-direction:column; gap:1rem; min-width:220px; }
+.product-features { list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+.product-features li { font-size:.82rem; color:var(--text); padding-left:1.2rem; position:relative; line-height:1.5; }
+.product-features li::before { content:'✓'; position:absolute; left:0; color:var(--accent); font-size:.72rem; font-weight:700; }
+
+.product-quote-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+  padding:.7rem 1.4rem; background:transparent; border:1px solid var(--accent);
+  font-family:'Share Tech Mono',monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); text-decoration:none; transition:all .2s; white-space:nowrap;
+}
+.product-quote-btn:hover { background:var(--accent); color:var(--bg); }
+.product-card.featured .product-quote-btn { background:rgba(0,255,157,.08); }
+.product-card.featured .product-quote-btn:hover { background:var(--accent); color:var(--bg); }
+
+/* WHY */
+.why-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+.why-item { display:flex; gap:1.2rem; align-items:flex-start; padding:1.5rem; background:var(--surface); border:1px solid var(--border); transition:border-color .25s; }
+.why-item:hover { border-color:rgba(0,255,157,.2); }
+.why-icon { font-size:1.3rem; flex-shrink:0; }
+.why-title { font-size:1rem; font-weight:700; color:var(--white); margin-bottom:.3rem; }
+.why-desc { font-size:.85rem; line-height:1.7; color:var(--text); }
+
+/* CONTACT */
+#cta { background:var(--surface); border-top:1px solid var(--border); }
+.contact-links { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; max-width:480px; }
+.contact-link { display:flex; align-items:center; gap:1.2rem; padding:1.2rem 1.5rem; background:var(--bg); border:1px solid var(--border); text-decoration:none; transition:all .2s; color:var(--text); }
+.contact-link:hover { border-color:var(--accent); color:var(--accent); transform:translateX(6px); }
+.cl-icon { font-size:1rem; width:22px; text-align:center; flex-shrink:0; }
+.cl-label { font-family:'Share Tech Mono',monospace; font-size:.62rem; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; min-width:55px; }
+.cl-val { font-size:.88rem; }
+
+/* ── EXPERT ── */
+.expert-hero { min-height:55vh; display:flex; align-items:center; padding:9rem 3rem 5rem; position:relative; overflow:hidden; }
+.expert-inner { position:relative; z-index:1; width:100%; display:grid; grid-template-columns:1fr 280px; gap:4rem; align-items:center; }
+
+.profile-card { background:var(--surface); border:1px solid var(--border); padding:2rem; position:relative; }
+.profile-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+.profile-avatar { width:64px; height:64px; background:linear-gradient(135deg,var(--accent),var(--accent2)); clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); display:flex; align-items:center; justify-content:center; font-family:'Share Tech Mono',monospace; font-size:1rem; font-weight:700; color:var(--bg); margin-bottom:1.2rem; }
+.profile-name { font-size:1.15rem; font-weight:800; color:var(--white); }
+.profile-role { font-family:'Share Tech Mono',monospace; font-size:.65rem; color:var(--accent); letter-spacing:.1em; margin-top:.2rem; }
+.profile-divider { height:1px; background:var(--border); margin:1.2rem 0; }
+.profile-info { display:flex; flex-direction:column; gap:.8rem; }
+.pi-row { display:flex; gap:.8rem; align-items:flex-start; font-size:.82rem; }
+.pi-label { font-family:'Share Tech Mono',monospace; font-size:.62rem; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; min-width:60px; padding-top:.1rem; }
+.pi-val { color:var(--text); }
+.pi-val a { color:var(--accent); text-decoration:none; }
+
+.exp-card { display:grid; grid-template-columns:180px 1fr; gap:3rem; padding:2.5rem; background:var(--surface); border:1px solid var(--border); position:relative; transition:border-color .3s; }
+.exp-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(to bottom,var(--accent),var(--accent2)); }
+.exp-card:hover { border-color:rgba(0,255,157,.3); }
+.exp-period { font-family:'Share Tech Mono',monospace; font-size:.7rem; color:var(--accent); letter-spacing:.1em; text-transform:uppercase; }
+.exp-company { font-size:.82rem; color:var(--muted); margin-top:.4rem; font-family:'Share Tech Mono',monospace; }
+.exp-role { font-size:1.25rem; font-weight:700; color:var(--white); margin-bottom:1.2rem; }
+.exp-list { list-style:none; display:flex; flex-direction:column; gap:.8rem; }
+.exp-list li { font-size:.88rem; line-height:1.7; color:var(--text); padding-left:1.2rem; position:relative; }
+.exp-list li::before { content:'▸'; position:absolute; left:0; color:var(--accent); font-size:.7rem; top:.15em; }
+
+.disc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:.8rem; margin-top:1.5rem; }
+.disc-item { padding:.8rem 1rem; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; gap:.7rem; transition:border-color .2s; }
+.disc-item:hover { border-color:rgba(0,255,157,.2); }
+.disc-flag { font-size:.95rem; }
+.disc-name { font-weight:700; color:var(--white); font-size:.83rem; }
+.disc-type { font-family:'Share Tech Mono',monospace; font-size:.58rem; color:var(--muted); letter-spacing:.06em; }
+
+.skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+.skill-cat { padding:1.8rem; background:var(--surface); border:1px solid var(--border); transition:border-color .3s; }
+.skill-cat:hover { border-color:rgba(0,255,157,.25); }
+.skill-cat-title { font-family:'Share Tech Mono',monospace; font-size:.65rem; color:var(--accent); letter-spacing:.15em; text-transform:uppercase; margin-bottom:1.2rem; display:flex; align-items:center; gap:.6rem; }
+.skill-cat-title::after { content:''; flex:1; height:1px; background:var(--border); }
+.skill-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+.skill-tag { padding:.3rem .75rem; background:rgba(255,255,255,.04); border:1px solid var(--border); font-family:'Share Tech Mono',monospace; font-size:.7rem; color:var(--text); letter-spacing:.05em; transition:all .2s; }
+.skill-tag:hover { border-color:var(--accent); color:var(--accent); background:rgba(0,255,157,.05); }
+
+.edu-card { display:flex; align-items:flex-start; gap:2rem; padding:2rem 2.5rem; background:var(--surface); border:1px solid var(--border); position:relative; }
+.edu-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--accent2); }
+.edu-icon { font-size:2rem; flex-shrink:0; margin-top:.2rem; }
+.edu-school { font-size:1.15rem; font-weight:700; color:var(--white); }
+.edu-detail { font-size:.83rem; color:var(--muted); margin-top:.3rem; font-family:'Share Tech Mono',monospace; }
+.edu-status { display:inline-flex; align-items:center; gap:.4rem; margin-top:.8rem; padding:.25rem .7rem; background:rgba(0,201,255,.08); border:1px solid rgba(0,201,255,.25); font-family:'Share Tech Mono',monospace; font-size:.65rem; color:var(--accent2); letter-spacing:.1em; text-transform:uppercase; }
+.pulse-dot { width:6px; height:6px; border-radius:50%; background:var(--accent2); animation:pulse 1.5s infinite; }
+
+/* ── PORTFOLIO ── */
+.portfolio-hero { padding:9rem 3rem 4rem; position:relative; overflow:hidden; background:var(--surface); border-bottom:1px solid var(--border); }
+.portfolio-hero-inner { position:relative; z-index:1; }
+.port-filters { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:2rem; }
+.filter-btn { padding:.4rem 1rem; background:transparent; border:1px solid var(--border); color:var(--muted); font-family:'Share Tech Mono',monospace; font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:all .2s; }
+.filter-btn:hover, .filter-btn.active { border-color:var(--accent); color:var(--accent); background:rgba(0,255,157,.05); }
+
+.port-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:1.5rem; }
+.port-card { background:var(--surface); border:1px solid var(--border); overflow:hidden; transition:all .3s; }
+.port-card:hover { border-color:rgba(0,255,157,.25); transform:translateY(-4px); box-shadow:0 20px 45px rgba(0,0,0,.45); }
+.port-card-head { padding:1.5rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:flex-start; }
+.port-badge { font-family:'Share Tech Mono',monospace; font-size:.58rem; letter-spacing:.1em; text-transform:uppercase; padding:.2rem .6rem; border:1px solid; }
+.port-badge.gov { border-color:rgba(255,68,68,.3); color:var(--danger); background:rgba(255,68,68,.06); }
+.port-badge.intl { border-color:rgba(0,201,255,.3); color:var(--accent2); background:rgba(0,201,255,.06); }
+.port-badge.free { border-color:rgba(0,255,157,.3); color:var(--accent); background:rgba(0,255,157,.06); }
+.port-badge.uni { border-color:rgba(255,165,0,.3); color:orange; background:rgba(255,165,0,.06); }
+.port-count { font-size:1.8rem; font-weight:800; color:var(--white); line-height:1; text-align:right; }
+.port-count span { font-size:.62rem; font-weight:400; color:var(--muted); font-family:'Share Tech Mono',monospace; display:block; }
+.port-body { padding:1.5rem; }
+.port-org { font-size:1.05rem; font-weight:700; color:var(--white); margin-bottom:.5rem; }
+.port-desc { font-size:.83rem; line-height:1.7; color:var(--text); }
+.port-footer { padding:1rem 1.5rem; background:rgba(0,0,0,.2); border-top:1px solid var(--border); display:flex; gap:.5rem; flex-wrap:wrap; }
+.port-tag { font-family:'Share Tech Mono',monospace; font-size:.58rem; color:var(--text); padding:.15rem .5rem; background:rgba(255,255,255,.03); border:1px solid var(--border); }
+
+.rdisc { margin-top:3rem; padding:1.5rem 2rem; background:rgba(0,255,157,.04); border:1px solid rgba(0,255,157,.2); border-left:3px solid var(--accent); display:flex; gap:1rem; align-items:flex-start; }
+.rdisc-icon { font-size:1.3rem; flex-shrink:0; }
+.rdisc-text { font-size:.86rem; line-height:1.75; color:var(--text); }
+.rdisc-text strong { color:var(--white); }
+
+/* RESPONSIVE */
+@media (max-width:768px) {
+  nav { padding:1rem 1.5rem; }
+  .nav-links { display:none; }
+  section, .hero, .expert-hero, .portfolio-hero { padding-left:1.5rem; padding-right:1.5rem; }
+  .expert-inner { grid-template-columns:1fr; gap:2rem; }
+  .exp-card { grid-template-columns:1fr; gap:1rem; }
+  .why-grid { grid-template-columns:1fr; }
+  .port-grid { grid-template-columns:1fr; }
+  .product-inner { grid-template-columns:1fr; }
+  .product-right { min-width:unset; }
+  .hero-stats { gap:2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')"><span>~/</span>byteguard</div>
+  <ul class="nav-links">
+    <li><a id="nav-home" class="active" onclick="showPage('home')">Home</a></li>
+    <li><a id="nav-expert" onclick="showPage('expert')">The Expert</a></li>
+    <li><a id="nav-portfolio" onclick="showPage('portfolio')">Portfolio</a></li>
+    <li><a onclick="showPage('home');setTimeout(()=>document.getElementById('cta').scrollIntoView({behavior:'smooth'}),300)">Contact</a></li>
+  </ul>
+</nav>
+
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Offensive Security · Penetration Testing</div>
+      <h1 class="hero-name">Byte<span class="hl">Guard</span></h1>
+      <p class="hero-typing"><span class="typing" id="typing-text">Web App Security · Bug Bounty Research</span></p>
+      <p class="hero-desc">We find your vulnerabilities before attackers do. ByteGuard delivers elite-grade penetration testing and responsible disclosure with a proven track record across 49+ organizations worldwide.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="showPage('portfolio')">↗ View Portfolio</button>
+        <button class="btn-secondary" onclick="showPage('expert')">Meet the Expert ↓</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">49<span>+</span></div><div class="stat-label">Orgs Secured</div></div>
+        <div><div class="stat-num">54<span>+</span></div><div class="stat-label">Vulns Reported</div></div>
+        <div><div class="stat-num">3<span>yr</span></div><div class="stat-label">Experience</div></div>
+        <div><div class="stat-num">2<span>+</span></div><div class="stat-label">Countries Served</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR PRODUCTS -->
+  <section id="products">
+    <div class="sec-header fade-in">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Our Products</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="products-list">
+
+      <!-- 01 -->
+      <div class="product-card fade-in">
+        <div class="product-inner">
+          <div class="product-left">
+            <div class="product-num-label">// 01</div>
+            <div class="product-icon">🔍</div>
+            <div class="product-name">Web Apps Penetration Testing</div>
+            <div class="product-tagline">Find vulnerabilities before attackers do</div>
+            <p class="product-desc">A thorough black-box or grey-box penetration test of your web application — covering authentication, authorization, business logic, input validation, and more. Delivered with a full written report and remediation guide.</p>
+          </div>
+          <div class="product-right">
+            <ul class="product-features">
+              <li>Manual testing — no automated noise</li>
+              <li>XSS, SQLi, IDOR, OAuth, ATO chain</li>
+              <li>API &amp; authentication layer assessment</li>
+              <li>Full report with CVSS scores</li>
+              <li>Remediation guide per finding</li>
+              <li>1x free retest after fixes</li>
+            </ul>
+            <a href="mailto:byteguard1337@gmail.com?subject=Inquiry: Web App Pentest" class="product-quote-btn">Get a Quote →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="product-card featured fade-in">
+        <div class="product-inner">
+          <div class="product-left">
+            <div class="product-num-label">// 02</div>
+            <span class="product-badge">Most Popular</span>
+            <div class="product-icon">🧠</div>
+            <div class="product-name">Security Consultant</div>
+            <div class="product-tagline">Expert guidance, tailored to your needs</div>
+            <p class="product-desc">Engage ByteGuard as your dedicated security advisor. Whether you need help building a security program, reviewing architecture, training your team, or preparing for compliance — we've got you covered.</p>
+          </div>
+          <div class="product-right">
+            <ul class="product-features">
+              <li>Dedicated advisor (Rangga Nugraha)</li>
+              <li>Security architecture review</li>
+              <li>Threat modeling &amp; risk assessment</li>
+              <li>Security policy drafting</li>
+              <li>Developer security training</li>
+              <li>Async support via email / chat</li>
+            </ul>
+            <a href="mailto:byteguard1337@gmail.com?subject=Inquiry: Security Consultant" class="product-quote-btn">Get a Quote →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="product-card fade-in">
+        <div class="product-inner">
+          <div class="product-left">
+            <div class="product-num-label">// 03</div>
+            <div class="product-icon">🔁</div>
+            <div class="product-name">Security Testing Retainer</div>
+            <div class="product-tagline">Continuous security, month after month</div>
+            <p class="product-desc">An ongoing security partnership where ByteGuard tests your systems on a regular cadence — catching new vulnerabilities as your product evolves. Ideal for teams shipping features frequently.</p>
+          </div>
+          <div class="product-right">
+            <ul class="product-features">
+              <li>Monthly or quarterly pentest cycles</li>
+              <li>Priority response on critical findings</li>
+              <li>New feature / release security review</li>
+              <li>Regression testing after patches</li>
+              <li>Dedicated point of contact</li>
+              <li>Discounted vs. one-off engagements</li>
+            </ul>
+            <a href="mailto:byteguard1337@gmail.com?subject=Inquiry: Security Testing Retainer" class="product-quote-btn">Get a Quote →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY BYTEGUARD -->
+  <section>
+    <div class="sec-header fade-in">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Why ByteGuard</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item fade-in"><div class="why-icon">🏛️</div><div><div class="why-title">Government-Level Experience</div><div class="why-desc">Disclosed to DPR RI, KPK, BRIN, and 10+ Indonesian government institutions with official recognition.</div></div></div>
+      <div class="why-item fade-in"><div class="why-icon">🌍</div><div><div class="why-title">International Reach</div><div class="why-desc">Worked with CERT Europa, TU Delft, Dailymotion, and organizations across Europe and Southeast Asia.</div></div></div>
+      <div class="why-item fade-in"><div class="why-icon">📋</div><div><div class="why-title">Detailed Reports</div><div class="why-desc">Every engagement ends with a comprehensive actionable report — not just a list of CVEs.</div></div></div>
+      <div class="why-item fade-in"><div class="why-icon">⚡</div><div><div class="why-title">Manual Testing at the Core</div><div class="why-desc">We don't waste your time with automated noise. Manual testing is always at the center of our methodology.</div></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="cta">
+    <div class="sec-header fade-in">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Get in Touch</h2>
+      <div class="sec-line"></div>
+    </div>
+    <p class="fade-in" style="font-size:.95rem;line-height:1.8;max-width:480px;opacity:.85;">Open for penetration testing engagements, bug bounty collaborations, and security consulting.</p>
+    <div class="contact-links fade-in">
+      <a href="mailto:byteguard1337@gmail.com" class="contact-link"><span class="cl-icon">✉</span><span class="cl-label">Email</span><span class="cl-val">byteguard1337@gmail.com</span></a>
+      <a href="tel:+6287824899066" class="contact-link"><span class="cl-icon">📱</span><span class="cl-label">Phone</span><span class="cl-val">+62 878 2489 9066</span></a>
+    </div>
+  </section>
+
+  <footer><span class="brand">ByteGuard</span> · Offensive Security Services · Indonesia · 2026</footer>
+</div>
+
+
+<!-- ═══════════════ EXPERT ═══════════════ -->
+<div id="page-expert" class="page">
+
+  <section class="expert-hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="expert-inner">
+      <div>
+        <div class="hero-tag" style="animation:none;">Behind ByteGuard</div>
+        <h1 class="hero-name" style="animation:none;">Rangga <span class="hl">Nugraha</span></h1>
+        <p style="font-family:'Share Tech Mono',monospace;font-size:.82rem;color:var(--muted);margin-top:1rem;letter-spacing:.05em;">Independent Penetration Tester · Bug Bounty Hunter</p>
+        <p style="font-size:.95rem;line-height:1.8;max-width:500px;margin-top:1.5rem;opacity:.85;">Self-taught security researcher from Kuningan, Indonesia. Responsibly disclosed to 49+ organizations — from Indonesian national agencies to European universities — all before finishing high school.</p>
+        <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;">
+          <a href="mailto:byteguard1337@gmail.com" class="btn-primary">✉ Contact</a>
+          <button class="btn-secondary" onclick="showPage('portfolio')">View Portfolio →</button>
+        </div>
+      </div>
+      <div class="profile-card">
+        <div class="profile-avatar">RN</div>
+        <div class="profile-name">Rangga Nugraha</div>
+        <div class="profile-role">// FOUNDER · BYTEGUARD</div>
+        <div class="profile-divider"></div>
+        <div class="profile-info">
+          <div class="pi-row"><span class="pi-label">Location</span><span class="pi-val">Kuningan, Indonesia</span></div>
+          <div class="pi-row"><span class="pi-label">Status</span><span class="pi-val" style="color:var(--accent);">● Available</span></div>
+          <div class="pi-row"><span class="pi-label">Email</span><span class="pi-val"><a href="mailto:byteguard1337@gmail.com">byteguard1337@gmail.com</a></span></div>
+          <div class="pi-row"><span class="pi-label">Phone</span><span class="pi-val">+62 878 2489 9066</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-header fade-in"><span class="sec-num">01</span><h2 class="sec-title">Work Experience</h2><div class="sec-line"></div></div>
+    <div class="exp-card fade-in">
+      <div>
+        <div class="exp-period">2023 – Present</div>
+        <div class="exp-company">Self-Employed</div>
+      </div>
+      <div>
+        <div class="exp-role">Independent Penetration Tester &amp; Bug Bounty Hunter</div>
+        <ul class="exp-list">
+          <li>Identified and responsibly disclosed vulnerabilities across <strong style="color:var(--white)">49+ organizations</strong> — Indonesian government, national agencies, universities, and international entities.</li>
+          <li>Received monetary rewards and official certificates from multiple organizations for valid and impactful findings.</li>
+          <li>Reported to <strong style="color:var(--white)">DPR RI, KPK, BRIN, Komdigi, Kemenkes, Mahkamah Konstitusi RI, ITB,</strong> Universitas Brawijaya, and regional governments across Java, Bali, Kalimantan, and Riau.</li>
+          <li>Disclosed to international organizations: <strong style="color:var(--white)">Dailymotion, CERT Europa, Université de Strasbourg, TU Delft, University of San Diego, VGM,</strong> and Asta International.</li>
+          <li>Research covers XSS, OAuth misconfigurations, ATO chains, and authentication/authorization flaws.</li>
+          <li>Tools: <strong style="color:var(--white)">Burp Suite, Kali Linux, DOM Invader,</strong> manual source code analysis.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="sec-header fade-in"><span class="sec-num">02</span><h2 class="sec-title">Responsible Disclosures</h2><div class="sec-line"></div></div>
+    <div class="disc-grid">
+      <div class="disc-item fade-in"><span class="disc-flag">🇮🇩</span><div><div class="disc-name">DPR RI</div><div class="disc-type">GOVERNMENT</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇮🇩</span><div><div class="disc-name">KPK</div><div class="disc-type">GOVERNMENT</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇮🇩</span><div><div class="disc-name">BRIN</div><div class="disc-type">RESEARCH AGENCY</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇮🇩</span><div><div class="disc-name">Komdigi</div><div class="disc-type">GOVERNMENT</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇮🇩</span><div><div class="disc-name">Kemenkes</div><div class="disc-type">GOVERNMENT</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇮🇩</span><div><div class="disc-name">Mahkamah Konstitusi RI</div><div class="disc-type">JUDICIARY</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇮🇩</span><div><div class="disc-name">ITB</div><div class="disc-type">UNIVERSITY</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇮🇩</span><div><div class="disc-name">Universitas Brawijaya</div><div class="disc-type">UNIVERSITY</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇮🇩</span><div><div class="disc-name">Regional Govts (Java, Bali, Kalimantan, Riau)</div><div class="disc-type">GOVERNMENT</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇫🇷</span><div><div class="disc-name">Dailymotion</div><div class="disc-type">INTERNATIONAL</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇪🇺</span><div><div class="disc-name">CERT Europa</div><div class="disc-type">INTERNATIONAL</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇫🇷</span><div><div class="disc-name">Univ. de Strasbourg</div><div class="disc-type">INTERNATIONAL</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇳🇱</span><div><div class="disc-name">TU Delft</div><div class="disc-type">INTERNATIONAL</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🇺🇸</span><div><div class="disc-name">Univ. of San Diego</div><div class="disc-type">INTERNATIONAL</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🌐</span><div><div class="disc-name">VGM</div><div class="disc-type">INTERNATIONAL</div></div></div>
+      <div class="disc-item fade-in"><span class="disc-flag">🌐</span><div><div class="disc-name">Asta International</div><div class="disc-type">INTERNATIONAL</div></div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="sec-header fade-in"><span class="sec-num">03</span><h2 class="sec-title">Skills</h2><div class="sec-line"></div></div>
+    <div class="skills-grid">
+      <div class="skill-cat fade-in"><div class="skill-cat-title">Core Expertise</div><div class="skill-tags"><span class="skill-tag">Penetration Testing</span><span class="skill-tag">Vulnerability Assessment</span><span class="skill-tag">Web App Security</span><span class="skill-tag">API Security</span></div></div>
+      <div class="skill-cat fade-in"><div class="skill-cat-title">Domains</div><div class="skill-tags"><span class="skill-tag">Network Security</span><span class="skill-tag">Cloud Security</span><span class="skill-tag">Attack Automation</span><span class="skill-tag">Exploit Dev</span></div></div>
+      <div class="skill-cat fade-in"><div class="skill-cat-title">Tools</div><div class="skill-tags"><span class="skill-tag">Burp Suite</span><span class="skill-tag">Kali Linux</span><span class="skill-tag">DOM Invader</span><span class="skill-tag">Manual Code Review</span></div></div>
+      <div class="skill-cat fade-in"><div class="skill-cat-title">Vuln Classes</div><div class="skill-tags"><span class="skill-tag">XSS</span><span class="skill-tag">OAuth Misconfiguration</span><span class="skill-tag">ATO Chains</span><span class="skill-tag">Auth/Authz Flaws</span><span class="skill-tag">IDOR</span></div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;padding-bottom:6rem;">
+    <div class="sec-header fade-in"><span class="sec-num">04</span><h2 class="sec-title">Education</h2><div class="sec-line"></div></div>
+    <div class="edu-card fade-in">
+      <div class="edu-icon">🏫</div>
+      <div>
+        <div class="edu-school">SMA Negeri 1 Kuningan</div>
+        <div class="edu-detail">Senior High School · Kuningan, Indonesia · Grade 11</div>
+        <div class="edu-status"><div class="pulse-dot"></div>In Progress — Expected 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <footer><span class="brand">ByteGuard</span> · Founded by Rangga Nugraha · Indonesia · 2026</footer>
+</div>
+
+
+<!-- ═══════════════ PORTFOLIO ═══════════════ -->
+<div id="page-portfolio" class="page">
+
+  <div class="portfolio-hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow2"></div>
+    <div class="portfolio-hero-inner">
+      <div class="hero-tag" style="animation:none;">Proven Results</div>
+      <h1 class="hero-name" style="animation:none;font-size:clamp(2.5rem,6vw,5rem);">Portfolio &amp; <span class="hl">Disclosures</span></h1>
+      <p style="font-size:.92rem;line-height:1.8;max-width:500px;margin-top:1rem;opacity:.85;">A full record of ByteGuard's security engagements, responsible disclosures, and freelance assessments.</p>
+      <div class="port-filters">
+        <button class="filter-btn active" onclick="filterPort('all',this)">All</button>
+        <button class="filter-btn" onclick="filterPort('gov',this)">Government</button>
+        <button class="filter-btn" onclick="filterPort('uni',this)">University</button>
+        <button class="filter-btn" onclick="filterPort('intl',this)">International</button>
+        <button class="filter-btn" onclick="filterPort('free',this)">Freelance</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="port-grid" id="port-grid">
+
+      <div class="port-card fade-in" data-cat="free">
+        <div class="port-card-head"><div><div class="port-badge free">Freelance Pentest</div></div><div class="port-count">43<span>vulns found</span></div></div>
+        <div class="port-body"><div class="port-org">PasarTrainer</div><div class="port-desc">Black-box penetration test on production applications. Identified and reported 43 valid vulnerabilities with full remediation documentation.</div></div>
+        <div class="port-footer"><span class="port-tag">Black-box</span><span class="port-tag">Production</span><span class="port-tag">Full Report</span></div>
+      </div>
+
+      <div class="port-card fade-in" data-cat="free">
+        <div class="port-card-head"><div><div class="port-badge free">Freelance Assessment</div><div style="font-family:'Share Tech Mono',monospace;font-size:.58rem;color:var(--muted);margin-top:.3rem;">MALAYSIA</div></div><div class="port-count">11<span>high-impact</span></div></div>
+        <div class="port-body"><div class="port-org">Knight Connections Sdn. Bhd.</div><div class="port-desc">Comprehensive security assessment of staging website — uncovering 11 high-impact findings with detailed remediation recommendations.</div></div>
+        <div class="port-footer"><span class="port-tag">Staging Env</span><span class="port-tag">High-Impact</span><span class="port-tag">Remediation Guide</span></div>
+      </div>
+
+      <div class="port-card fade-in" data-cat="gov">
+        <div class="port-card-head"><div><div class="port-badge gov">Government · 🇮🇩</div></div><div class="port-count">✓<span>disclosed</span></div></div>
+        <div class="port-body"><div class="port-org">DPR RI</div><div class="port-desc">Responsible disclosure to Indonesia's People's Representative Council with official acknowledgement and certificate.</div></div>
+        <div class="port-footer"><span class="port-tag">Responsible Disclosure</span><span class="port-tag">Certified</span></div>
+      </div>
+
+      <div class="port-card fade-in" data-cat="gov">
+        <div class="port-card-head"><div><div class="port-badge gov">Government · 🇮🇩</div></div><div class="port-count">✓<span>disclosed</span></div></div>
+        <div class="port-body"><div class="port-org">KPK</div><div class="port-desc">Vulnerability disclosure to Indonesia's Corruption Eradication Commission. Formally acknowledged with certificate.</div></div>
+        <div class="port-footer"><span class="port-tag">Responsible Disclosure</span><span class="port-tag">Certified</span></div>
+      </div>
+
+      <div class="port-card fade-in" data-cat="gov">
+        <div class="port-card-head"><div><div class="port-badge gov">Government · 🇮🇩</div></div><div class="port-count">✓<span>disclosed</span></div></div>
+        <div class="port-body"><div class="port-org">BRIN · Komdigi · Kemenkes · MK RI</div><div class="port-desc">Multiple disclosures across Indonesian national agencies — research, digital, health ministry, and constitutional court.</div></div>
+        <div class="port-footer"><span class="port-tag">Multi-agency</span><span class="port-tag">Responsible Disclosure</span></div>
+      </div>
+
+      <div class="port-card fade-in" data-cat="gov">
+        <div class="port-card-head"><div><div class="port-badge gov">Regional Gov · 🇮🇩</div></div><div class="port-count">✓<span>disclosed</span></div></div>
+        <div class="port-body"><div class="port-org">Regional Governments</div><div class="port-desc">Disclosed security vulnerabilities to regional governments across Java, Bali, Kalimantan, and Riau.</div></div>
+        <div class="port-footer"><span class="port-tag">Java</span><span class="port-tag">Bali</span><span class="port-tag">Kalimantan</span><span class="port-tag">Riau</span></div>
+      </div>
+
+      <div class="port-card fade-in" data-cat="uni">
+        <div class="port-card-head"><div><div class="port-badge uni">University · 🇮🇩</div></div><div class="port-count">✓<span>disclosed</span></div></div>
+        <div class="port-body"><div class="port-org">ITB &amp; Universitas Brawijaya</div><div class="port-desc">Security disclosures to two of Indonesia's top universities, helping secure student and institutional data systems.</div></div>
+        <div class="port-footer"><span class="port-tag">Higher Education</span><span class="port-tag">Responsible Disclosure</span></div>
+      </div>
+
+      <div class="port-card fade-in" data-cat="intl">
+        <div class="port-card-head"><div><div class="port-badge intl">International · 🇫🇷</div></div><div class="port-count">✓<span>disclosed</span></div></div>
+        <div class="port-body"><div class="port-org">Dailymotion</div><div class="port-desc">Responsible disclosure to the French video streaming platform identifying a vulnerability in user-facing systems.</div></div>
+        <div class="port-footer"><span class="port-tag">Web Application</span><span class="port-tag">International</span></div>
+      </div>
+
+      <div class="port-card fade-in" data-cat="intl">
+        <div class="port-card-head"><div><div class="port-badge intl">International · 🇪🇺</div></div><div class="port-count">✓<span>disclosed</span></div></div>
+        <div class="port-body"><div class="port-org">CERT Europa</div><div class="port-desc">Disclosure to the EU's cybersecurity incident response team — one of ByteGuard's most significant international recognitions.</div></div>
+        <div class="port-footer"><span class="port-tag">EU Certified</span><span class="port-tag">Critical Infrastructure</span></div>
+      </div>
+
+      <div class="port-card fade-in" data-cat="intl uni">
+        <div class="port-card-head"><div><div class="port-badge intl">International · 🇫🇷 🇳🇱 🇺🇸</div></div><div class="port-count">✓<span>disclosed</span></div></div>
+        <div class="port-body"><div class="port-org">Univ. de Strasbourg · TU Delft · Univ. of San Diego</div><div class="port-desc">Multi-university disclosures covering institutions in France, the Netherlands, and the United States.</div></div>
+        <div class="port-footer"><span class="port-tag">Europe</span><span class="port-tag">USA</span><span class="port-tag">Higher Education</span></div>
+      </div>
+
+      <div class="port-card fade-in" data-cat="intl">
+        <div class="port-card-head"><div><div class="port-badge intl">International · 🌐</div></div><div class="port-count">✓<span>disclosed</span></div></div>
+        <div class="port-body"><div class="port-org">VGM &amp; Asta International</div><div class="port-desc">Responsible disclosure to two international commercial organizations with formal acknowledgement from both.</div></div>
+        <div class="port-footer"><span class="port-tag">Commercial</span><span class="port-tag">International</span></div>
+      </div>
+
+    </div>
+
+    <div class="rdisc fade-in">
+      <div class="rdisc-icon">🛡️</div>
+      <div class="rdisc-text"><strong>Responsible Disclosure Commitment —</strong> All vulnerabilities were disclosed responsibly and ethically. ByteGuard always notifies organizations privately, provides sufficient remediation time, and follows coordinated vulnerability disclosure (CVD) best practices.</div>
+    </div>
+  </section>
+
+  <footer><span class="brand">ByteGuard</span> · Portfolio · Indonesia · 2026</footer>
+</div>
+
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const el = document.getElementById('nav-' + id);
+  if (el) el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(attachObserver, 120);
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 80);
+  });
+}, { threshold: 0.08 });
+
+function attachObserver() {
+  document.querySelectorAll('.fade-in:not(.visible)').forEach(el => observer.observe(el));
+}
+attachObserver();
+
+// Typing
+const titles = ['Web App Security · Bug Bounty Research', 'Penetration Testing · Vulnerability Research', 'API Security · Source Code Review'];
+let ti = 0, ci = 0, del = false;
+const tel = document.getElementById('typing-text');
+function type() {
+  const cur = titles[ti];
+  if (!del) { tel.textContent = cur.slice(0, ci + 1); ci++; if (ci === cur.length) { del = true; setTimeout(type, 2200); return; } }
+  else { tel.textContent = cur.slice(0, ci - 1); ci--; if (ci === 0) { del = false; ti = (ti + 1) % titles.length; } }
+  setTimeout(type, del ? 35 : 65);
+}
+type();
+
+// Portfolio filter
+function filterPort(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.port-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat.includes(cat)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
